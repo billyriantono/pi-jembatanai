@@ -1,0 +1,10 @@
+# TypeScript
+node_modules/
+*.tsbuildinfo
+
+# pi local install
+.pi/
+
+# OS / editor
+.DS_Store
+*.swp

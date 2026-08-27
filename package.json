@@ -1,0 +1,50 @@
+{
+  "name": "pi-jembatanai",
+  "version": "0.1.0",
+  "description": "Connect pi to JembatanAI FreeAI gateway — unified OpenAI-compatible AI gateway with your own API key",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-coding-agent",
+    "extension",
+    "jembatanai",
+    "freeai",
+    "gateway",
+    "llm",
+    "openai-compatible",
+    "api-key"
+  ],
+  "license": "MIT",
+  "author": "Billy Riantono",
+  "homepage": "https://github.com/billyriantono/pi-jembatanai#readme",
+  "bugs": {
+    "url": "https://github.com/billyriantono/pi-jembatanai/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/billyriantono/pi-jembatanai.git"
+  },
+  "files": [
+    "extensions",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/jembatanai.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun run scripts/e2e-test.ts"
+  }
+}
