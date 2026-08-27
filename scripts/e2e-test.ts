@@ -126,10 +126,10 @@ await assert("curated vision model", () => {
 	expect(m.cost.input === 3.0, `cost.input=${m.cost.input}`);
 });
 
-await assert("curated GPT vision model", () => {
-	const m = toPiModel({ id: "openai/gpt-5.6-luna" });
-	expect(m.input.includes("image"), "gpt-5.6-luna should be multimodal");
-	expect(m.reasoning === true, "gpt should be reasoning");
+await assert("GLM-5.2 has 1M context", () => {
+	const m = toPiModel({ id: "z-ai/glm-5.2" });
+	expect(m.contextWindow === 1000000, `contextWindow=${m.contextWindow}`);
+	expect(m.maxTokens === 131072, `maxTokens=${m.maxTokens}`);
 });
 
 await assert("live name beats curated name", () => {

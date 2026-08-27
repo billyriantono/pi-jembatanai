@@ -334,8 +334,8 @@ export const KNOWN: Record<string, StaticModel> = {
 		reasoning: true,
 		input: ["text"],
 		cost: ZERO_COST,
-		contextWindow: 128000,
-		maxTokens: 8192,
+		contextWindow: 1000000,
+		maxTokens: 131072,
 	},
 };
 
