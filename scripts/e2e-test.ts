@@ -126,10 +126,14 @@ await assert("curated vision model", () => {
 	expect(m.cost.input === 3.0, `cost.input=${m.cost.input}`);
 });
 
-await assert("GLM-5.2 has 1M context", () => {
-	const m = toPiModel({ id: "z-ai/glm-5.2" });
-	expect(m.contextWindow === 1000000, `contextWindow=${m.contextWindow}`);
-	expect(m.maxTokens === 131072, `maxTokens=${m.maxTokens}`);
+await assert("all KNOWN models expose 1M context", () => {
+	for (const [id, k] of Object.entries(KNOWN)) {
+		expect(k.contextWindow === 1000000, `${id}: contextWindow=${k.contextWindow}`);
+		expect(k.maxTokens === 131072, `${id}: maxTokens=${k.maxTokens}`);
+		const m = toPiModel({ id });
+		expect(m.contextWindow === 1000000, `${id}: mapped contextWindow=${m.contextWindow}`);
+		expect(m.maxTokens === 131072, `${id}: mapped maxTokens=${m.maxTokens}`);
+	}
 });
 
 await assert("live name beats curated name", () => {

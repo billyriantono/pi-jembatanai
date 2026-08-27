@@ -279,6 +279,9 @@ export function looksVision(id: string, caps?: ModelCapabilities): boolean {
 // created }) with no capabilities. These curated entries give the model picker
 // real display names, reasoning/vision flags, and sane context limits. Live
 // rows win where the server does provide richer data.
+//
+// All JembatanAI models expose a 1M context window / 131072 max output, so the
+// table uses those bounds uniformly.
 
 export interface StaticModel {
 	name: string;
@@ -296,16 +299,16 @@ export const KNOWN: Record<string, StaticModel> = {
 		reasoning: true,
 		input: ["text"],
 		cost: { input: 0.5, output: 2.0, cacheRead: 0, cacheWrite: 2.0 },
-		contextWindow: 64000,
-		maxTokens: 8192,
+		contextWindow: 1000000,
+		maxTokens: 131072,
 	},
 	"deepseek/deepseek-v4-flash-0731": {
 		name: "DeepSeek V4 Flash",
 		reasoning: true,
 		input: ["text"],
 		cost: { input: 0.1, output: 0.4, cacheRead: 0, cacheWrite: 0.4 },
-		contextWindow: 64000,
-		maxTokens: 8192,
+		contextWindow: 1000000,
+		maxTokens: 131072,
 	},
 
 	// OpenAI
@@ -314,8 +317,8 @@ export const KNOWN: Record<string, StaticModel> = {
 		reasoning: true,
 		input: ["text", "image"],
 		cost: ZERO_COST,
-		contextWindow: 200000,
-		maxTokens: 16384,
+		contextWindow: 1000000,
+		maxTokens: 131072,
 	},
 
 	// Anthropic
@@ -324,8 +327,8 @@ export const KNOWN: Record<string, StaticModel> = {
 		reasoning: true,
 		input: ["text", "image"],
 		cost: { input: 3.0, output: 15.0, cacheRead: 0.3, cacheWrite: 3.75 },
-		contextWindow: 200000,
-		maxTokens: 16384,
+		contextWindow: 1000000,
+		maxTokens: 131072,
 	},
 
 	// Z.AI GLM
